@@ -12,9 +12,9 @@ print(&uwu) // print() is shortcut for `tellraw @a`
 tellraw @a "uwu"
 
 // or embed anywhere search-n-replace style
-owo::twt&(uwu)
+loot give @s loot test:owo_&(uwu)_rawr
 // is treated like
-owo::twtuwu
+loot give @s loot test:owo_uwu_rawr
 ```
 
 ### run-time variables

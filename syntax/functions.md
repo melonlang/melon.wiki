@@ -1,5 +1,3 @@
-## functions
-
 ### load function
 if just writing commmands in .mln file like you would in mcf
 

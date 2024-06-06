@@ -1,5 +1,3 @@
-## variables
-
 ### compile-time variables
 
 use `&` prefix to create a compile-time variable.

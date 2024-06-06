@@ -1,11 +1,13 @@
 ## functions
 
+### load function
 if just writing commmands in .mln file like you would in mcf
 
 ```go
 time set day
 ```
 
+### other functions
 these commands will go to the load function in your namespace (`test:load`). to create your own function use the `func` keyword. call it tick to make it run every game-tick
 
 ```go
@@ -20,6 +22,7 @@ func tick() {
 }
 ```
 
+### functions under directories
 to create function under a specific directory, like `test:uwu/owo` we could use one of the following methods
 
 1. dots in filename, affects the single defined function

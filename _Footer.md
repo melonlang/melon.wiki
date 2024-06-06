@@ -1,1 +1,0 @@
-a custom footer, test

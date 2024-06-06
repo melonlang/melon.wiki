@@ -5,5 +5,5 @@ consider uwu, owo, uvu, rawr just just placeholders, example names, and most of 
 ## table of contents
 
 - [getting started](./getting-started)
-- [functions](./syntax/functions)
-- [variables](./syntax/variables)
+- [functions](./functions)
+- [variables](./variables)

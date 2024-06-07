@@ -2,68 +2,21 @@
 
 ![melon logo](./assets/melon.png)
 
-- [what is melon](#what-is-melon)
-- [get started](#get-started)
-- [why use melon (extended, with examples)](#why-use-melon-over-vanilla-mcfunction)
+- [welcome](#welcome)
+- [community](#community)
 - [FAQ](#faq)
 
-# what is melon
+# welcome
 
-melon - is a programming language designed specifically for datapack development that compiles source code directly to datapacks. melon strives to improve datapack development experience in many ways. it is written in go, and it has go-like syntax. melon takes big inspiration from other programming languages designed for developing datapacks, like jmc, mcbuild, and bolt.
+welcome to the melon wiki! melon wiki contains a lot of the information about melon. including instructions on how to [get started](./getting-started) or details about [melon compiler](./melon-under-the-hood).
 
-# get started
+use the pages panel on the right (desktop) or at the bottom (mobile) to navigate around the wiki.
 
-[click here to get started](./getting-started.md)
+# community
 
-# why use melon over vanilla mcfunction?
+we have a official discord server with sneak peeks, help channel, testing, project show off, and the community of meloneers!
 
-- avoid hard coding and repetitive routine work
-
-```go
-say "todo add coding example"
-```
-
-- improve readability
-
-```go
-say "todo add coding example"
-```
-
-- make more optimized code with less effort
-
-```go
-say "todo add coding example"
-```
-
-- make debugging process easier
-
-```go
-say "todo add coding example"
-```
-
-- boost development productivity
-
-```go
-say "todo add coding example"
-```
-
-- proper libraries support
-
-```go
-say "todo add coding example"
-```
-
-- allows to focus on logic rather than the implementation
-
-```go
-say "todo add coding example"
-```
-
-- make datapacks more high-level
-
-```go
-say "todo add coding example"
-```
+{discord link here}
 
 # FAQ
 

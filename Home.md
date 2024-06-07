@@ -1,4 +1,4 @@
-# contents
+![melon logo](./assets/melon.png)
 
 - [what is melon](#what-is-melon)
 - [why use melon](#why-use-melon)

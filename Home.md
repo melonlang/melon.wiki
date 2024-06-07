@@ -2,7 +2,7 @@
 
 # welcome
 
-welcome to the melon wiki! melon wiki contains a lot of the information about melon. including instructions on how to [get started](./getting-started) or details about [melon compiler](./melon-under-the-hood).
+welcome to the melon wiki! melon wiki contains a lot of the information about melon. including instructions on how to [get started](./getting-started) or details about [melon compiler](./melon-compiler).
 
 use the pages panel on the right (desktop) or at the bottom (mobile) to navigate around the wiki.
 

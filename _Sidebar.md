@@ -1,3 +1,0 @@
-- [home](./home.md)
-- [getting started](./getting-started.md)
-- [variables](./variables.md)

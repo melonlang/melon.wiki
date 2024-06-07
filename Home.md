@@ -4,7 +4,7 @@
 
 - [what is melon](#what-is-melon)
 - [get started](#get-started)
-- [why use melon](#why-use-melon-over-vanilla-mcfunction)
+- [why use melon (extended, with examples)](#why-use-melon-over-vanilla-mcfunction)
 - [FAQ](#faq)
 
 # what is melon

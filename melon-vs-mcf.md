@@ -2,49 +2,49 @@
 
 melon allows for more high level abstractions that give a whole lot of benefits listed below with a clear melon vs mcfunction implementation comparison.
 
-- avoid hard coding and repetitive routine work
+### avoid hard coding and repetitive routine work
 
 ```go
 say "todo add coding example"
 ```
 
-- improve readability
+### improve readability
 
 ```go
 say "todo add coding example"
 ```
 
-- make more optimized code with less effort
+### make more optimized code with less effort
 
 ```go
 say "todo add coding example"
 ```
 
-- make debugging process easier
+### make debugging process easier
 
 ```go
 say "todo add coding example"
 ```
 
-- boost development productivity
+### boost development productivity
 
 ```go
 say "todo add coding example"
 ```
 
-- proper libraries support
+### proper libraries support
 
 ```go
 say "todo add coding example"
 ```
 
-- allows to focus on logic rather than the implementation
+### allows to focus on logic rather than the implementation
 
 ```go
 say "todo add coding example"
 ```
 
-- make datapacks more high-level
+### make datapacks more high-level
 
 ```go
 say "todo add coding example"

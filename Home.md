@@ -1,10 +1,4 @@
-# melon
-
 ![melon logo](./assets/melon.png)
-
-- [welcome](#welcome)
-- [community](#community)
-- [FAQ](#faq)
 
 # welcome
 

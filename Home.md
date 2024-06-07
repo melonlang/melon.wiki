@@ -2,22 +2,22 @@
 
 # welcome
 
-welcome to the melon wiki! melon wiki contains a lot of the information about melon. including instructions on how to [get started](./getting-started) or details about [melon compiler](./melon-compiler).
+welcome to the melon wiki! here you'll find everything you need to know about melon, from in-depth [documentation](./documentation) with explanations of how its features work under the hood. we've even got a [detailed analysis of melon's advantages](./melon-vs-mcf) over plain mcfunction.
 
 use the pages panel on the right (desktop) or at the bottom (mobile) to navigate around the wiki.
 
 # community
 
-we have a official discord server with sneak peeks, help channel, testing, project show off, and the community of meloneers!
+we have a official discord server with sneak peeks, help channel, testing, project show off, suggesting features, and the community of meloneers!
 
 {discord link here}
 
 # FAQ
 
-## are melon-based datapacks optimized?
+## is melon going to ruin datapack performance by generating unoptimized code?
 
-the optimization of your datapack when coding in melon directly depends in your coding skills. your code will be as optimized as it would've been if you coded in vanilla mcfunction. however, melon provides tools to make optimization easier, so if anything, it could only improve optimization, never decrease.
+the performance of datapack written in melon directly depends on your coding skills. it will run just as efficiently as if you had coded it in pure mcfunction. but hey, melon also provides tools and abstractions to make optimization easier, so it can potentially improve performance, not hinder it.
 
 ## is melon safe?
 
-yes, melon is absolutely safe. why would i upload malware on github? you can read through all of the source code or test melon via virustotal
+melon's totally safe. it's open source, so you can check the code yourself or scan it with virustotal if you're worried. why would i risk uploading malware on github?

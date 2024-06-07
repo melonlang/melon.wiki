@@ -1,4 +1,6 @@
-# why use melon over vanilla mcfunction?
+# why use melon over plain mcfunction?
+
+melon allows for more high level abstractions that give a whole lot of benefits listed below with a clear melon vs mcfunction implementation comparison.
 
 - avoid hard coding and repetitive routine work
 

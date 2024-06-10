@@ -38,12 +38,12 @@ func tick() {
 
 ### functions under directories
 
-to create function under a specific directory, like `test:uwu/owo` we could use one of the following methods
+to create function under a specific directory, like `test:foo/bar` we could use one of the following methods
 
 1. dots in filename, affects the single defined function
 
 ```go
-func uwu.owo() {
+func foo.bar() {
   time set day
 }
 ```
@@ -51,8 +51,8 @@ func uwu.owo() {
 2. `dir` block, affects code within the block
 
 ```go
-dir uwu {
-  func owo() {
+dir foo {
+  func bar() {
     time set day
   }
 }
@@ -61,12 +61,68 @@ dir uwu {
 3. `dir` keyword, affects code below the keyword
 
 ```go
-dir uwu
+dir foo
 
-func owo() {
+func bar() {
   time set day
 }
 ```
+
+### macro function
+
+macro functions in melon are a little different than in vanilla. you do not have to type $ at the beginning of the line, just use your macro straight up anywhere you want with `$(macro_name)`, but you also have to define the names of your macros in the function's arguments.
+
+```go
+func foo(x, y, z) {
+  tp @s $(x) $(y) $(z)
+}
+
+foo(64, 64, 64) // tps the executor of the command to 64 64 64
+```
+
+### blocks
+
+a block is like an anonymous function, can be assigned to a variable, or just used in code in order to use macros.
+
+here's how you assign it to a variable. at first glance it may look like a regular function, but it will prove to be useful when creating your own librarires
+
+```go
+// assign to a variable
+var foo block = () {
+  say "bar"
+}
+
+foo() // this outputs "bar"
+```
+
+and here are other ways you could create and use blocks without assigning it to a variable. instead,, the block will just execute immediately.
+
+```go
+var foo comp = {
+  foo: "bar"
+  bar: "baz"
+}
+
+func find_value_by_key() {
+  var input str = @s::SelectedItem.tag.pages[0]
+
+  block (input) {
+    print(foo.$(input))
+  }
+}
+
+func tick() {
+  execute as @a[tag=foo] at @s run block () {
+    say "useful when you just need to run a few commands"
+    say "under some condition and it doesnt deserve its own function"
+    say "and you also dont know what to name that function"
+  }
+}
+```
+
+### function decorators
+
+decorators are used to modify functions' behaviour. .... todo: this
 
 ## variables
 
@@ -76,22 +132,22 @@ use `&` prefix to create a compile-time variable.
 
 ```go
 // define
-var &uwu str = "owo";
+var &foo str = "bar";
 
 // use like normal variable
-print(&uwu) // print() is shortcut for `tellraw @a`
+print(&foo) // print() is shortcut for `tellraw @a`
 // compiles to:
-tellraw @a "uwu"
+tellraw @a "foo"
 
 // or embed anywhere search-n-replace style
-loot give @s loot test:owo_&(uwu)_rawr
+loot give @s loot test:bar_&(foo)_baz
 // is treated like
-loot give @s loot test:owo_uwu_rawr
+loot give @s loot test:bar_foo_baz
 ```
 
 ### run-time variables
 
-stored as regular values in datapacks. int (integer) type is stored via scoreboards. melon data types pretty much copy those of [minecraft nbt format](https://minecraft.wiki/w/nbt_format) `arr` type being an exception, as it could be nbt's byte, int, or long arrays, as well as a list, all in one.
+stored as regular values in datapacks. int (integer) type is stored via scoreboards. melon data types pretty much copy those of [minecraft nbt format](https://minecraft.wiki/w/nbt_format) `arr` type being an exception, as it could be nbt's byte, int, or long arrays, as well as a list, all in one. integer stored in nbt is also an exception, use special type `ints` to define a nbt stored integer.
 
 <details> <summary> all of the available types in melon </summary>
 <br>
@@ -102,6 +158,7 @@ stored as regular values in datapacks. int (integer) type is stored via scoreboa
 | bool         | boolean   | nbt storage            |
 | short        | short     | nbt storage            |
 | int          | integer   | scoreboard fake player |
+| ints         | integer   | nbt storage            |
 | long         | long      | nbt storage            |
 | float        | float     | nbt storage            |
 | double       | double    | nbt storage            |
@@ -113,12 +170,25 @@ stored as regular values in datapacks. int (integer) type is stored via scoreboa
 
 ```go
 // define
-var uwu str = "uwu"
+var foo str = "foo"
 
-print(uwu)
-// compiles to
-tellraw @a {"storage":"test:zzz", "nbt":"var.uwu"}
+print(foo)
+```
 
+### short definition form
+
+use the define operator, `:=`. melon will automatically assume the type of the variable. and if you want float double or any other nbt stored number, you have to use the vanilla postfixes for numbers, for more info check out [nbt format on minecraft wiki](https://minecraft.wiki/w/nbt_format).
+
+```go
+foo := "bar" // str
+bar := 3.14f // float
+```
+
+note: the nbt stored integer is an exception here, use the special `i` postfix.
+
+```go
+foo := 1  // int
+bar := 2i // ints
 ```
 
 <details> <summary> how run-time variables work under the hood </summary>
@@ -126,17 +196,25 @@ tellraw @a {"storage":"test:zzz", "nbt":"var.uwu"}
 when you create a variable, in the compiled datapack its just setting `var.<variable_name>` to the value you give it, in the `nspace:zzz` data storage to the value you gave your variable. e.g.:
 
 ```go
-var uwu str = "owo"
+var foo str = "foo"
 // compiles to:
-// data modify storage namespace:zzz var.uwu set value "owo"
+// data modify storage namespace:zzz var.foo set value "bar"
 ```
 
 although its different when you create integer variables. it actually stores your integer in `.<var_name>` fake player in the "namespace.zzz.var" scoreboard
 
 ```go
-var uwu int = 8
+var foo int = 8
 // compiles to:
-// scoreboard players set .uwu namespace.zzz.var 8
+// scoreboard players set .foo namespace.zzz.var 8
+```
+
+when using variables in functions like print() it will be embedded properly. e.g.
+
+```go
+print(foo)
+// compiles to
+tellraw @a {"storage":"test:zzz", "nbt":"var.foo"}
 ```
 
 </details>

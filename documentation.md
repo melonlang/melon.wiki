@@ -132,23 +132,6 @@ func tick() {
 }
 ```
 
-### formatted string (f-string)
-
-formatted strings are inspired by python's f-strings, offer a convenient and more readable way to create dynamic strings by embedding variables, expressions, and formatting directly in text.
-
-to use f-strings put `f` before a string. then anywhere in the string open curly braces `{}` and type any minecraft color, hex color code, or style, separate different formatting options with comma.
-
-```go
-print(f"{green, bold, italic}hello world!")
-```
-
-to embed variables or expressions you should type variable name, insert formatting options after a semi-colon. insert an `!` at the end to make formatting apply only to the variable / expression.
-
-```go
-x = 2
-print(f"x is equal to {x; red, bold!}, x+2 is equal to {x + 2; red, bold}")
-```
-
 ### function decorators
 
 decorators are used to modify functions' behaviour. .... todo: this
@@ -194,14 +177,20 @@ stored as regular values in datapacks. int (integer) type is stored via scoreboa
 | string       | string    | nbt storage            |
 | arr          | array     | nbt storage            |
 | comp         | compound  | nbt storage            |
+| obj          | objective | scoreboard objective   |
 
 </details>
 
 ```go
-// define
+// define regular variable
 var foo str = "foo"
 
 print(foo)
+
+// define objective
+var bar obj(dummy) = "displayName"
+
+print(bar[@a])
 ```
 
 ### short definition form
@@ -213,12 +202,16 @@ foo := "bar" // str
 bar := 3.14f // float
 ```
 
-note: the nbt stored integer is an exception here, use the special `i` postfix.
+#### exceptions
+
+to define nbt stored integer use the special `i` postfix.
 
 ```go
 foo := 1  // int
 bar := 2i // ints
 ```
+
+as for scoreboard objectives, you cannot define them using short definition form.
 
 <details> <summary> how run-time variables work under the hood </summary>
 
@@ -247,3 +240,24 @@ tellraw @a {"storage":"test:zzz", "nbt":"var.foo"}
 ```
 
 </details>
+
+## strings
+
+### formatted string (f-string)
+
+formatted strings are inspired by python's f-strings, offer a convenient and more readable way to create dynamic strings by embedding variables, expressions, and formatting directly in text.
+
+to use f-strings put `f` before a string. then anywhere in the string open curly braces `{}` and type any minecraft color, hex color code, or style. separate different formatting options with comma.
+
+```go
+print(f"{green, bold, italic}hello world!")
+```
+
+to embed variables or expressions you should type variable name, insert formatting options after a semi-colon. insert an `!` at the end to make formatting apply only to the variable / expression.
+
+```go
+x := 2
+print(f"x is equal to {x; red, bold!}, x+2 is equal to {x + 2; red, bold}")
+```
+
+more complex text components:

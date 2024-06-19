@@ -176,7 +176,7 @@ loot give @s loot test:bar_foo_baz
 
 ### run-time variables
 
-stored as regular values in datapacks. int (integer) type is stored via scoreboards. melon data types pretty much copy those of [minecraft nbt format](https://minecraft.wiki/w/nbt_format) `arr` type being an exception, as it could be nbt's byte, int, or long arrays, as well as a list, all in one. integer stored in nbt is also an exception, use special type `ints` to define a nbt stored integer.
+stored as regular values in datapacks. int (integer) type is stored via scoreboards. melon data types pretty much copy those of [minecraft nbt format](https://minecraft.wiki/w/nbt_format) `arr` type being an exception, as it could be nbt's byte, int, or long arrays, as well as a list, all in one. integer stored in nbt is also an exception, you can define by using special type `ints`.
 
 <details> <summary> all of the available types in melon </summary>
 <br>

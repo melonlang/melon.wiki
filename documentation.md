@@ -138,25 +138,6 @@ decorators are used to modify functions' behaviour. .... todo: this
 
 ## variables
 
-### compile-time variables
-
-use `&` prefix to create a compile-time variable.
-
-```go
-// define
-var &foo str = "bar";
-
-// use like normal variable
-print(&foo) // print() is shortcut for `tellraw @a`
-// compiles to:
-tellraw @a "foo"
-
-// or embed anywhere search-n-replace style
-loot give @s loot test:bar_&(foo)_baz
-// is treated like
-loot give @s loot test:bar_foo_baz
-```
-
 ### run-time variables
 
 stored as regular values in datapacks. int (integer) type is stored via scoreboards. melon data types pretty much copy those of [minecraft nbt format](https://minecraft.wiki/w/nbt_format) `arr` type being an exception, as it could be nbt's byte, int, or long arrays, as well as a list, all in one. integer stored in nbt is also an exception, you can define by using special type `ints`.
@@ -191,6 +172,25 @@ print(foo)
 var bar obj(dummy) = "displayName"
 
 print(bar[@a])
+```
+
+### compile-time variables
+
+use `&` prefix to create a compile-time variable.
+
+```go
+// define
+var &foo str = "bar";
+
+// use like normal variable
+print(&foo) // print() is shortcut for `tellraw @a`
+// compiles to:
+tellraw @a "foo"
+
+// or embed anywhere search-n-replace style
+loot give @s loot test:bar_&(foo)_baz
+// is treated like
+loot give @s loot test:bar_foo_baz
 ```
 
 ### short definition form

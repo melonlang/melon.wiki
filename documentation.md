@@ -107,7 +107,7 @@ var foo block = () {
 foo() // this outputs "bar"
 ```
 
-and here are other ways you could create and use blocks without assigning it to a variable. instead,, the block will just execute immediately.
+and here are other ways you could create and use blocks without assigning it to a variable. instead, the block will just execute immediately.
 
 ```go
 var foo comp = {
@@ -125,11 +125,10 @@ func find_value_by_key() {
 
 func tick() {
   execute as @a[tag=foo] at @s run block () {
-    say "useful when you just need to run a few commands"
-    say "under some condition and it doesnt deserve its own function"
-    say "and you also dont know what to name that function"
+    say "for quick, simple tasks without dedicated functions."
   }
 }
+
 ```
 
 ### function decorators
@@ -138,9 +137,76 @@ decorators are used to modify functions' behaviour. .... todo: this
 
 ## variables
 
+### nbt operation syntax
+
+melon has a special syntax for nbt operations which is easier to read and faster to type. nbt element consist of two parts separated by `::`, first you type the source of the nbt, and then enter path of your nbt element. if you just type an nbt element it will compile to `data get` command.
+
+```go
+nbt::foo.bar
+// data get storage nbt foo.bar
+
+[0, 0, 0]::foo.bar
+// data get block 0 0 0 foo.bar
+
+@s::foo.bar
+// data get entity @s foo.bar
+```
+
+if you want to specify scale in `data get` use `<element> * <scale>`
+
+```go
+nbt::foo.bar * 0.001
+```
+
+#### operations
+
+now, to operate nbt use `<nbt> <operator> <nbt>`. here's an example for each of the operators
+
+```go
+// assign
+nbt::foo = nbt::bar
+
+// append
+nbt::foo << nbt::bar
+
+// prepend
+nbt::foo >> nbt::bar
+
+// insert
+nbt::foo[5] ^= "inserted at index 5"
+
+// merge
+nbt::foo += {text:"bar"}
+
+// <operation> string
+nbt::foo = nbt::bar[0:1]
+```
+
+#### store result / success
+
+you can also store result or success of a command in an nbt element.
+
+```go
+// store result
+nbt::foo.bar = random 1..5 // return random number from 1 to 5
+
+// store success
+nbt::foo.bar ?= random 1..5 // return 1 on success, 0 otherwise
+```
+
+to specify data type or scale when storing use `<nbt>(<type>) * <scale> = <command`.both scale and type are not required, if not specified default values are going to be used. type set to integer and scale set to 1.
+
+```go
+nbt::foo.bar(float) * 1000 = random 1..5
+```
+
 ### run-time variables
 
-stored as regular values in datapacks. int (integer) type is stored via scoreboards. melon data types pretty much copy those of [minecraft nbt format](https://minecraft.wiki/w/nbt_format) `arr` type being an exception, as it could be nbt's byte, int, or long arrays, as well as a list, all in one. integer stored in nbt is also an exception, you can define by using special type `ints`.
+stored as regular values in datapacks. melon data types pretty much copy those of [minecraft nbt format](https://minecraft.wiki/w/nbt_format) with few exceptions:
+
+- `arr` can represent byte, int, or long arrays, as well as a list, all in one.
+- `int` is stored via scoreboard in a fake player.
+- `ints` special type, an nbt stored integer.
 
 <details> <summary> all of the available types in melon </summary>
 <br>
@@ -174,13 +240,47 @@ var bar obj(dummy) = "displayName"
 print(bar[@a])
 ```
 
+#### operations
+
+to operate variables use `<var> <operator> <var>` or `<var> <assign> <expression>`. note: you can only operate `int` and `obj` variables.
+
+```go
+foo += bar
+
+foo = bar + baz
+```
+
+melon variable operators pretty much copy those of [minecraft score operations](https://minecraft.wiki/w/Scoreboard#Players_commands) except `<` and `>` as those are going to be used in conditions. another difference from default operators, melon allows to operate without assigning, for example, instead of `+=` you can just `+` and use that in expressions.
+
+there are also special operators for incrementing and decrementing variables by 1.
+
+```go
+// increment
+foo++
+
+// decrement
+foo--
+```
+
+#### store result / success
+
+you can also store result or success of a command in `int` and `obj` variables.
+
+```go
+// store result
+foo = random 1..5 // return random number from 1 to 5
+
+// store success
+foo ?= random 1..5 // return 1 on success, 0 otherwise
+```
+
 ### compile-time variables
 
 use `&` prefix to create a compile-time variable.
 
 ```go
 // define
-var &foo str = "bar";
+var &foo str = "foo";
 
 // use like normal variable
 print(&foo) // print() is shortcut for `tellraw @a`

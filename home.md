@@ -1,4 +1,4 @@
-![melon logo](./assets/melon.png)
+![melon logo](./assets/256px/melon_logo.png)
 
 # welcome
 

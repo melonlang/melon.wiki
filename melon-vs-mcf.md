@@ -49,3 +49,9 @@ say "todo add coding example"
 ```go
 say "todo add coding example"
 ```
+
+## related
+
+- [home](home)
+- [documentation](documentation)
+- [language reference](reference/home)

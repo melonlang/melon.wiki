@@ -20,7 +20,7 @@ func make_day() {
 
 // this is the tick function.
 func tick() {
-  print("game-tick happened")
+  execute as @a run effect give @s speed 1 100 true
 }
 ```
 
@@ -100,10 +100,11 @@ func find_value_by_key() {
 }
 
 func tick() {
-  execute as @a[tag=foo] at @s run block() {
+  execute as @a[tag=foo] at @s run block () {
     say "for quick, simple tasks without dedicated functions."
   }
 }
+
 ```
 
 ## function decorators

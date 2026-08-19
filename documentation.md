@@ -25,4 +25,3 @@ running this command will
 - [home](home)
 - [language reference](reference-home)
 - [why melon?](melon-vs-mcf)
-

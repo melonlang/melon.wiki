@@ -23,6 +23,6 @@ running this command will
 ## related
 
 - [home](home)
-- [language reference](reference/home)
+- [language reference](reference-home)
 - [why melon?](melon-vs-mcf)
 

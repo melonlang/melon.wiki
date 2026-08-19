@@ -21,6 +21,6 @@ more complex text components:
 
 ## related
 
-- [reference](home)
-- [functions](functions)
-- [variables](variables)
+- [language reference](reference-home)
+- [functions](reference-functions)
+- [variables](reference-variables)

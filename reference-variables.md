@@ -206,6 +206,6 @@ tellraw @a {"storage":"test:zzz", "nbt":"var.foo"}
 
 ## related
 
-- [reference](home)
-- [functions](functions)
-- [strings](strings)
+- [language reference](reference-home)
+- [functions](reference-functions)
+- [strings](reference-strings)

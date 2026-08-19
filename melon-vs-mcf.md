@@ -54,4 +54,4 @@ say "todo add coding example"
 
 - [home](home)
 - [documentation](documentation)
-- [language reference](reference/home)
+- [language reference](reference-home)

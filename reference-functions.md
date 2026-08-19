@@ -112,6 +112,6 @@ decorators are used to modify functions' behaviour. .... todo: this
 
 ## related
 
-- [reference](home)
-- [variables](variables)
-- [strings](strings)
+- [language reference](reference-home)
+- [variables](reference-variables)
+- [strings](reference-strings)

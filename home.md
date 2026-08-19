@@ -5,9 +5,7 @@ melon is a programming language that compiles to minecraft datapacks.
 ## pages
 
 - [documentation](documentation)
-	- installation, getting started
-- [language reference](reference-home)
-	- functions, variables, strings
+	- installation, syntax, functions, variables, strings
 - [why melon?](melon-vs-mcf)
 	- melon vs plain mcfunction
 

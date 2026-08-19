@@ -22,6 +22,6 @@ running this command will
 
 ## related
 
-- [home](home)
-- [reference](reference)
-- [why melon?](melon-vs-mcf)
+- [home](0-home)
+- [reference](2-reference)
+- [why melon?](3-melon-vs-mcf)

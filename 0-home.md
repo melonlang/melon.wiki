@@ -4,11 +4,11 @@ melon is a programming language that compiles to minecraft datapacks.
 
 ## pages
 
-- [getting started](getting-started)
+- [getting started](1-getting-started)
 	- installation, initialization
-- [reference](reference)
+- [reference](2-reference)
 	- functions, variables, strings
-- [why melon?](melon-vs-mcf)
+- [why melon?](3-melon-vs-mcf)
 	- melon vs plain mcfunction
 
 ## FAQ

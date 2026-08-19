@@ -52,6 +52,6 @@ say "todo add coding example"
 
 ## related
 
-- [home](home)
-- [getting started](getting-started)
-- [reference](reference)
+- [home](0-home)
+- [getting started](1-getting-started)
+- [reference](2-reference)

@@ -342,6 +342,6 @@ more complex text components:
 
 ## related
 
-- [home](0-home)
-- [getting started](1-getting-started)
-- [why melon?](3-melon-vs-mcf)
+- [home](home)
+- [getting started](getting-started)
+- [why melon?](melon-vs-mcf)
